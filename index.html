@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMFind — Campus Lost & Found</title>
+  <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1a103c;
+    }
+    #container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: sans-serif;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">Loading UMFind (first load takes ~15 seconds)...</div>
+  <script type="module">
+    await cheerpjInit({ version: 17 });
+    const container = document.getElementById("container");
+    container.textContent = "";
+    cheerpjCreateDisplay(-1, -1, container);
+    await cheerpjRunJar("/app/HackathonUMFind.jar", "UMFind.UMFindApp");
+  </script>
+</body>
+</html>
