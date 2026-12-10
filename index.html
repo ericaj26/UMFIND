@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>UMFind — Campus Lost & Found</title>
   <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
   <style>
@@ -13,16 +13,19 @@
       height: 100%;
       overflow: hidden;
       background: #1a103c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     #container {
-      width: 100vw;
-      height: 100vh;
+      transform-origin: center center;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
       font-family: sans-serif;
       font-size: 16px;
+      text-align: center;
     }
   </style>
 </head>
@@ -32,7 +35,36 @@
     await cheerpjInit({ version: 17 });
     const container = document.getElementById("container");
     container.textContent = "";
-    cheerpjCreateDisplay(-1, -1, container);
+
+    const isMobile = window.innerWidth < 800;
+    const baseWidth = isMobile ? 1024 : -1;
+    const baseHeight = isMobile ? 768 : -1;
+
+    if (isMobile) {
+      container.style.width = baseWidth + "px";
+      container.style.height = baseHeight + "px";
+    } else {
+      container.style.width = "100vw";
+      container.style.height = "100vh";
+    }
+
+    cheerpjCreateDisplay(baseWidth, baseHeight, container);
+
+    function fitToScreen() {
+      if (window.innerWidth < 800) {
+        const scale = Math.min(
+          window.innerWidth / baseWidth,
+          window.innerHeight / baseHeight
+        );
+        container.style.transform = `scale(${scale})`;
+      } else {
+        container.style.transform = "none";
+      }
+    }
+
+    fitToScreen();
+    window.addEventListener("resize", fitToScreen);
+
     await cheerpjRunJar("/app/HackathonUMFind.jar", "UMFind.UMFindApp");
   </script>
 </body>
